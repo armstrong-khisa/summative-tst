@@ -1,0 +1,110 @@
+:root{
+  --bg: #0f1724;
+  --panel: #0b1220;
+  --muted: #9aa4b2;
+  --accent: #7c5cff;
+  --glass: rgba(255,255,255,0.03);
+  --card: #0c1724;
+}
+
+/* Simple, light theme styles that are easy to follow for beginners */
+* { box-sizing: border-box }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #0b1220; background: #f6f7fb }
+
+.site-header { padding: 28px 12px; border-bottom: 1px solid #e8edf3; background: linear-gradient(180deg,#ffffff,#fbfcff) }
+.site-header .wrap { max-width: 900px; margin: 0 auto; text-align: center }
+.site-title { margin: 0; font-size: 26px; letter-spacing: -0.2px }
+.site-sub { margin: 6px 0 0; color: #6b7786; font-size: 14px }
+
+.container { max-width: 820px; margin: 22px auto; padding: 12px }
+.panel { background: #fff; border: 1px solid #e6ebf2; padding: 18px; border-radius: 10px; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(20,30,60,0.04) }
+.theme-row { display:flex; justify-content:flex-end; margin-top:8px }
+.theme-btn { background: #f3f6fb; color:#0b1220; border:1px solid #d7dbe0; padding:6px 10px; border-radius:6px; cursor:pointer }
+.theme-btn:hover { background:#e6eefb }
+
+/* Form */
+.project-form h3 { margin: 0 0 12px; font-size: 18px }
+.project-form label { display: block; margin: 8px 0; font-size: 14px; color: #0b1220; font-weight: 600 }
+.project-form input, .project-form textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #d7dbe0; background: #fff; font-size: 14px }
+.project-form textarea { min-height: 96px; resize: vertical }
+.btn { margin-top: 12px; background: #1976d2; color: white; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; display:inline-block }
+.project-form .btn { width: 140px }
+
+.project-form .hint { color: #6b7786; font-size: 12px; margin-top:6px }
+
+/* Search */
+.searchbar { position: relative }
+.searchbar:before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #9aa4b2 }
+.searchbar input { width: 100%; padding: 12px 12px 12px 36px; border-radius: 8px; border: 1px solid #d7dbe0; font-size: 14px }
+
+/* Projects list - stacked items like the mockup */
+.project-list { display: block }
+.project-card { display: flex; gap: 14px; align-items: center; padding: 14px; border-top: 1px solid #f4f6f9; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.project-card:first-child { border-top: none }
+.project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(20,30,60,0.06); border-left: 4px solid #dbe9ff; background: linear-gradient(180deg,#ffffff,#fbfdff) }
+.project-title { margin: 0; font-size: 17px; font-weight: 600 }
+.project-desc { margin: 6px 0 0; color: #6b7786; font-size: 14px }
+.tag { background: #eef3ff; padding: 6px 10px; border-radius: 999px; font-size: 12px; color: #1976d2 }
+
+.empty { color: #546070 }
+.footer { text-align: center; padding: 18px 8px; color: #7b8794 }
+
+@media (max-width: 640px) {
+  .container { padding: 10px }
+  .project-card { flex-direction: column; align-items: flex-start }
+}
+
+/* Thumb / placeholder box on the left of each project to match mockup */
+.thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9aa4b2;
+  font-weight: 700;
+  background: linear-gradient(180deg,#fbfdff,#f6f9ff);
+  border: 1px solid #e6ebf3;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+/* Subtle improvements: panel shadow and input focus for better UX */
+.panel { box-shadow: 0 1px 3px rgba(15,17,34,0.04) }
+.project-form input:focus, .project-form textarea:focus, .searchbar input:focus { outline: 2px solid rgba(25,118,210,0.12); border-color: #bcd2ff }
+.btn { transition: background-color 0.15s ease }
+.btn:hover { background: #155fa8 }
+
+/* Dark theme overrides applied when documentElement has class 'theme-dark' */
+.theme-dark body { background: #071124; color: #e6eef6 }
+.theme-dark .site-header { background: #081126; border-bottom-color: rgba(255,255,255,0.04) }
+.theme-dark .panel { background: #071226; border-color: rgba(255,255,255,0.05); box-shadow: 0 1px 3px rgba(0,0,0,0.5) }
+.theme-dark .project-card { border-top-color: rgba(255,255,255,0.02) }
+.theme-dark .project-desc { color: #9aa4b2 }
+.theme-dark .project-form input, .theme-dark .project-form textarea, .theme-dark .searchbar input { background: #081226; border-color: rgba(255,255,255,0.04); color: #e6eef6 }
+.theme-dark .btn { background: #6b8cff }
+.theme-dark .theme-btn { background: #0b1220; color: #e6eef6; border-color: rgba(255,255,255,0.04) }
+
+/* Dark-mode project card hover + style fixes */
+.theme-dark .project-card {
+  background: linear-gradient(180deg,#071226,#06111b);
+  border-color: rgba(255,255,255,0.03);
+  color: #e6eef6;
+}
+.theme-dark .project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  border-left: 4px solid rgba(107,137,255,0.12);
+  background: linear-gradient(180deg,#0b1a2a,#06111b);
+}
+.theme-dark .project-card .project-title {
+  color: #e6eef6;
+}
+.theme-dark .project-card .project-desc {
+  color: #9aa4b2;
+}
+.theme-dark .project-card .tag {
+  background: rgba(255,255,255,0.03);
+  color: #cfe3ff;
+}
